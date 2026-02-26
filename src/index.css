@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 210 10% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 15%;
+    --primary: 240 30% 50%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 10% 95%;
+    --secondary-foreground: 210 10% 15%;
+    --muted: 240 5% 90%;
+    --muted-foreground: 210 10% 40%;
+    --accent: 240 30% 96%;
+    --accent-foreground: 240 30% 30%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 88%;
+    --input: 240 5% 88%;
+    --ring: 240 30% 50%;
+    --radius: 0.75rem;
+    scroll-padding-top: 5rem;
+  }
+  .dark {
+    --background: 240 10% 10%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 260 50% 75%;
+    --primary-foreground: 240 10% 10%;
+    --secondary: 240 10% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 10% 20%;
+    --muted-foreground: 240 5% 80%;
+    --accent: 260 50% 25%;
+    --accent-foreground: 260 50% 95%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 260 50% 75%;
+  }
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+@media print {
+  @page {
+    margin: 15mm;
+    size: auto;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .print-container, .print-container * {
+    visibility: visible !important;
+  }
+  .print-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-color: white !important;
+  }
+  /* Absolute contrast for PDF generation */
+  .print-container h1, .print-container h2, .print-container h3, 
+  .print-container h4, .print-container h5, .print-container h6 {
+    color: black !important;
+    font-weight: 800 !important;
+    page-break-after: avoid;
+  }
+  .print-container p, .print-container li, .print-container blockquote {
+    color: black !important;
+    font-weight: 400 !important;
+  }
+  .print-container pre, .print-container code {
+    background: #f4f4f5 !important;
+    color: black !important;
+    border: 1px solid #e4e4e7 !important;
+  }
+  .print-container blockquote {
+    border-color: #d4d4d8 !important;
+    background: transparent !important;
+  }
+}
+[dir="rtl"] textarea {
+  text-align: right;
+  direction: rtl;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 250ms;
+}
